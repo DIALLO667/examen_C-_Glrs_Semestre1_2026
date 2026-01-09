@@ -1,0 +1,76 @@
+@model List<GestionInscription.Models.Etudiant>
+
+@{
+    ViewData["Title"] = "Recherche d'Étudiants";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+    <hr />
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" class="form-inline">
+                <div class="input-group">
+                    <input type="text" name="search" class="form-control" 
+                           placeholder="Rechercher par nom ou matricule..." 
+                           value="@Context.Request.Query["search"]" />
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-search"></i> Rechercher
+                    </button>
+                    <a asp-action="Search" class="btn btn-secondary ms-2">
+                        <i class="bi bi-arrow-clockwise"></i> Réinitialiser
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <i class="bi bi-people"></i> Étudiants (@Model.Count)
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    @foreach (var etudiant in Model)
+                    {
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-header bg-light">
+                                    <h5 class="card-title mb-0">
+                                        @etudiant.Nom @etudiant.Prenom
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text">
+                                        <strong>Matricule :</strong> @etudiant.Matricule<br>
+                                        <strong>Inscriptions :</strong> @etudiant.Inscriptions.Count
+                                    </p>
+                                </div>
+                                <div class="card-footer">
+                                    <a asp-action="Details" asp-route-matricule="@etudiant.Matricule" 
+                                       class="btn btn-sm btn-info">
+                                        <i class="bi bi-eye"></i> Voir inscriptions
+                                    </a>
+                                    <a asp-action="Create" asp-route-matricule="@etudiant.Matricule" 
+                                       class="btn btn-sm btn-primary">
+                                        <i class="bi bi-plus"></i> Nouvelle inscription
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i>
+            Aucun étudiant trouvé.
+        </div>
+    }
+</div>

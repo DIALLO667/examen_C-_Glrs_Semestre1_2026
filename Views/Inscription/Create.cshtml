@@ -1,0 +1,179 @@
+@model GestionInscription.Models.InscriptionViewModel
+
+@{
+    ViewData["Title"] = "Nouvelle Inscription";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-8">
+            <form asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+                
+                <div class="card mb-3">
+                    <div class="card-header bg-primary text-white">
+                        Informations de l'Étudiant
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Matricule" class="form-label"></label>
+                                    <input asp-for="Matricule" class="form-control" />
+                                    <span asp-validation-for="Matricule" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Étudiants existants</label>
+                                    <select id="etudiantSelect" class="form-control" onchange="fillStudentInfo()">
+                                        <option value="">-- Sélectionner un étudiant existant --</option>
+                                        @if (Model.EtudiantsExistants != null)
+                                        {
+                                            @foreach (var etudiant in Model.EtudiantsExistants)
+                                            {
+                                                <option value="@etudiant.Matricule" 
+                                                        data-nom="@etudiant.Nom" 
+                                                        data-prenom="@etudiant.Prenom">
+                                                    @etudiant.Matricule - @etudiant.Nom @etudiant.Prenom
+                                                </option>
+                                            }
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Nom" class="form-label"></label>
+                                    <input asp-for="Nom" class="form-control" />
+                                    <span asp-validation-for="Nom" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Prenom" class="form-label"></label>
+                                    <input asp-for="Prenom" class="form-control" />
+                                    <span asp-validation-for="Prenom" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header bg-info text-white">
+                        Informations de l'Inscription
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="CodeClasse" class="form-label"></label>
+                                    <select asp-for="CodeClasse" class="form-control" required>
+                                        <option value="">-- Sélectionner une classe --</option>
+                                        @if (Model.Classes != null)
+                                        {
+                                            @foreach (var classe in Model.Classes)
+                                            {
+                                                <option value="@classe.Code">@classe.Libelle</option>
+                                            }
+                                        }
+                                    </select>
+                                    <span asp-validation-for="CodeClasse" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="CodeAnneeScolaire" class="form-label"></label>
+                                    <select asp-for="CodeAnneeScolaire" class="form-control" required>
+                                        <option value="">-- Sélectionner une année scolaire --</option>
+                                        @if (Model.AnneesScolaires != null)
+                                        {
+                                            @foreach (var annee in Model.AnneesScolaires)
+                                            {
+                                                <option value="@annee.Code">@annee.Libelle (@annee.Statut)</option>
+                                            }
+                                        }
+                                    </select>
+                                    <span asp-validation-for="CodeAnneeScolaire" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Date" class="form-label"></label>
+                                    <input asp-for="Date" class="form-control" type="date" />
+                                    <span asp-validation-for="Date" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Montant" class="form-label"></label>
+                                    <div class="input-group">
+                                        <input asp-for="Montant" class="form-control" />
+                                        <span class="input-group-text">FCFA</span>
+                                    </div>
+                                    <span asp-validation-for="Montant" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Enregistrer
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-list"></i> Retour à la liste
+                    </a>
+                </div>
+            </form>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-warning">
+                    <i class="bi bi-info-circle"></i> Informations
+                </div>
+                <div class="card-body">
+                    <h6>Instructions :</h6>
+                    <ul>
+                        <li>Remplissez tous les champs obligatoires</li>
+                        <li>Vous pouvez sélectionner un étudiant existant</li>
+                        <li>Le montant doit être positif</li>
+                        <li>La date par défaut est aujourd'hui</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function fillStudentInfo() {
+            var select = document.getElementById("etudiantSelect");
+            var selectedOption = select.options[select.selectedIndex];
+            
+            if (selectedOption.value !== "") {
+                document.getElementById("Matricule").value = selectedOption.value;
+                document.getElementById("Nom").value = selectedOption.getAttribute("data-nom");
+                document.getElementById("Prenom").value = selectedOption.getAttribute("data-prenom");
+            }
+        }
+        
+        document.addEventListener("DOMContentLoaded", function() {
+            var today = new Date().toISOString().split('T')[0];
+            document.getElementById("Date").value = today;
+        });
+    </script>
+}
